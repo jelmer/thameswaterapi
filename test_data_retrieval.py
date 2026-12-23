@@ -983,16 +983,15 @@ class TestMeterUsageLinesToTimeseries(unittest.TestCase):
         self.assertEqual(first.hour_start.utcoffset(), datetime.timedelta(hours=1))
         self.assertEqual(second.hour_start.utcoffset(), datetime.timedelta(0))
         self.assertEqual(
-            second.hour_start.astimezone(datetime.timezone.utc)
-            - first.hour_start.astimezone(datetime.timezone.utc),
+            second.hour_start.astimezone(datetime.UTC)
+            - first.hour_start.astimezone(datetime.UTC),
             datetime.timedelta(hours=1),
         )
 
         # Every reading in the window keeps its own instant, and the day
         # after still starts where it should.
         instants = [
-            measurement.hour_start.astimezone(datetime.timezone.utc)
-            for measurement in result
+            measurement.hour_start.astimezone(datetime.UTC) for measurement in result
         ]
         self.assertEqual(len(set(instants)), len(instants))
         self.assertEqual(instants, sorted(instants))
@@ -1007,8 +1006,8 @@ class TestMeterUsageLinesToTimeseries(unittest.TestCase):
         result = meter_usage_lines_to_timeseries(datetime.date(2026, 2, 10), lines)
 
         self.assertEqual(
-            result[1].hour_start.astimezone(datetime.timezone.utc),
-            result[2].hour_start.astimezone(datetime.timezone.utc),
+            result[1].hour_start.astimezone(datetime.UTC),
+            result[2].hour_start.astimezone(datetime.UTC),
         )
 
     def test_hours_missing_from_the_middle_keep_their_true_hour(self):
